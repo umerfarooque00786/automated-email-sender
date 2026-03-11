@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Email Automation Dashboard</title>
+    <!-- Modern Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+
+    <div class="glass-container">
+        <header>
+            <h1><i class="fa-solid fa-paper-plane"></i> Automated Email Sender</h1>
+            <p>Smart, elegant, and powerful mass emailing</p>
+            <div id="cooldownBox" class="card hidden"
+                style="background: rgba(239, 68, 68, 0.2); border: 1px solid #ef4444; margin-top: 15px; padding: 10px;">
+                <p style="color: #fca5a5; font-size: 0.9rem; margin: 0;"><i class="fa-solid fa-clock"></i> <span
+                        id="cooldownText"></span></p>
+            </div>
+        </header>
+
+        <!-- Instructions / Summary -->
+        <div class="card glass-card"
+            style="margin-bottom: 30px; background: rgba(99, 102, 241, 0.15); border-left: 4px solid #6366f1;">
+            <h2 style="font-size: 1.1rem; margin-bottom: 10px;"><i class="fa-solid fa-circle-info"></i> How to use this
+                tool</h2>
+            <p style="font-size: 0.9rem; color: #cbd5e1; line-height: 1.5;">
+                <strong>1. Credentials:</strong> Enter your Gmail address and 16-character App Password. Your details
+                will be <b>saved automatically</b> for your next visit.<br>
+                <strong>2. Files:</strong> Provide the exact name of your Excel targets file and your Resume PDF file.
+                Use <b>testing_data.xlsx</b> for tests.<br>
+                <strong>3. Configuration:</strong> Set the <b>Start Row</b> (use 0 to start from the beginning) and
+                customize your email subject and body.<br>
+            </p>
+        </div>
+
+        <div class="content grid-layout">
+            <!-- Left Side: Credentials -->
+            <div class="card glass-card">
+                <h2><i class="fa-solid fa-lock"></i> Credentials</h2>
+                <div class="input-group">
+                    <label>Gmail Address</label>
+                    <input type="email" id="email" value="00.umer786@gmail.com" placeholder="Email">
+                </div>
+                <div class="input-group">
+                    <label style="display: flex; justify-content: space-between; align-items: center;">
+                        <span>App Password</span>
+                        <a href="https://myaccount.google.com/apppasswords" target="_blank"
+                            style="color: #6366f1; text-decoration: none; font-size: 0.75rem; text-transform: none; letter-spacing: 0;">How
+                            to get this?</a>
+                    </label>
+                    <input type="password" id="password" value="kugfjecqxjmjjzzk" placeholder="16-character password">
+                </div>
+                <div class="input-group">
+                    <label>CC Email</label>
+                    <input type="email" id="cc_email" value="umerfarooqkk4@gmail.com" placeholder="Tracking CC Email">
+                </div>
+            </div>
+
+            <!-- Right Side: Configuration -->
+            <div class="card glass-card">
+                <h2><i class="fa-solid fa-folder-open"></i> File Configuration</h2>
+                <div class="input-group">
+                    <label>Excel File Name/Path (.xlsx)</label>
+                    <input type="text" id="excel_path" value="Software-Houses.xlsx">
+                </div>
+                <div class="input-group">
+                    <label>Resume File Name/Path (.pdf)</label>
+                    <input type="text" id="resume_path" value="Umer-Farooque-Resume.pdf">
+                </div>
+                <div class="input-group">
+                    <label>Start Row (Skip Sent Emails)</label>
+                    <input type="number" id="start_row" value="454">
+                </div>
+            </div>
+        </div>
+
+        <!-- Full Width: Email Template -->
+        <div class="card glass-card" style="margin-bottom: 40px;">
+            <h2><i class="fa-solid fa-envelope-open-text"></i> Email Template</h2>
+            <div class="input-group">
+                <label>Email Subject</label>
+                <input type="text" id="subject" value="Application for Software Engineer Position – Umer Farooque">
+            </div>
+            <div class="input-group">
+                <label>Email Body (Use {company_name} to automatically insert the company's name)</label>
+                <textarea id="body_template" rows="10"
+                    style="width: 100%; padding: 12px 16px; background: rgba(0, 0, 0, 0.2); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 8px; color: white; font-size: 0.95rem; outline: none; transition: all 0.3s ease; resize: vertical;">Dear Hiring Team at {company_name},
+
+I hope this email finds you well. My name is Umer Farooque, and I am writing to express my interest in any available Software Engineer or Developer positions at your esteemed company.
+
+I have a strong background in software development and I am eager to contribute my skills to your team. Please find my resume attached for your consideration.
+
+I would love the opportunity to discuss how my experience aligns with your team's needs.
+
+Best Regards,
+Umer Farooque
+00.umer786@gmail.com</textarea>
+            </div>
+        </div>
+
+        <!-- Progress and Action Section -->
+        <div class="action-section">
+            <button id="startBtn" class="primary-btn"><i class="fa-solid fa-rocket"></i> Start Campaign</button>
+
+            <div id="progressContainer" class="progress-box hidden">
+                <div class="status-header">
+                    <span id="statusText">Initializing...</span>
+                    <span id="progressCount">0 / 0</span>
+                </div>
+                <div class="progress-bar-bg">
+                    <div id="progressBar" class="progress-bar-fill"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+
+</html>
