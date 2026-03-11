@@ -1,0 +1,9 @@
+# .gitignore
+__pycache__/
+*.xlsx
+*.pdf
+state.json
+.vscode/
+.env
+*.pyc
+~$*.xlsx
